@@ -1,0 +1,308 @@
+:root {
+    --paper: #fbf6ef;
+    --ink: #302027;
+    --rose: #873d55;
+    --line: #e3cfc8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.6 system-ui, sans-serif;
+}
+
+main {
+    flex: 1;
+}
+
+.wrap {
+    width: min(1080px, 90%);
+    margin-inline: auto;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 4px;
+}
+
+.site-header,
+nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.site-header {
+    justify-content: space-between;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font: bold 2rem Georgia, serif;
+    text-decoration: none;
+}
+
+.brand span,
+nav a:hover,
+.eyebrow,
+.text-link {
+    color: var(--rose);
+}
+
+nav a {
+    padding: .5rem 0;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+nav a[aria-current="page"] {
+    border-color: var(--rose);
+}
+
+.menu {
+    display: none;
+}
+
+.hero,
+.feature,
+.grid,
+.booking,
+.form-row {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.hero {
+    grid-template-columns: .9fr 1.1fr;
+    align-items: center;
+    gap: 3rem;
+    padding-block: 3.5rem;
+}
+
+.feature {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding-block: 2rem;
+}
+
+h1,
+h2,
+figcaption strong {
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+h1 {
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 1;
+    margin: .2em 0;
+    letter-spacing: -.035em;
+}
+
+h2 {
+    font-size: 1.85rem;
+    line-height: 1.12;
+    margin: .3em 0;
+}
+
+.eyebrow {
+    font-size: .75rem;
+    font-weight: bold;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+}
+
+.hero img,
+.gallery-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #ebc8c6;
+}
+
+.hero img {
+    border-radius: 12rem 12rem .6rem .6rem;
+}
+
+.button,
+.menu {
+    font: inherit;
+    font-weight: bold;
+    border: 1px solid var(--rose);
+    border-radius: .35rem;
+    padding: .65rem 1.1rem;
+    cursor: pointer;
+}
+
+.button {
+    display: inline-block;
+    color: white;
+    background: var(--rose);
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.button:hover {
+    background: #5f293e;
+}
+
+.button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.page {
+    padding-block: 3rem;
+}
+
+.grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-block: 2rem;
+}
+
+.card {
+    background: #fffaf6;
+    border: 1px solid var(--line);
+    border-radius: .6rem;
+    padding: 1.3rem;
+}
+
+.gallery-card {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+figcaption {
+    display: grid;
+    padding: 1rem;
+}
+
+figcaption strong {
+    font-size: 1.4rem;
+}
+
+figcaption span {
+    color: var(--rose);
+    font-size: .86rem;
+}
+
+.booking {
+    grid-template-columns: .85fr 1.15fr;
+    align-items: start;
+}
+
+.form-row {
+    grid-template-columns: 1fr 1fr;
+    gap: .8rem;
+}
+
+.form label {
+    display: block;
+    margin: .75rem 0 .2rem;
+    font-weight: bold;
+}
+
+.form input,
+.form select,
+.form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: .6rem;
+    border: 1px solid #ae8b96;
+    border-radius: .25rem;
+    font: inherit;
+    color: inherit;
+    background: white;
+}
+
+.form textarea {
+    resize: vertical;
+}
+
+.form button {
+    margin-top: 1rem;
+}
+
+.form p {
+    margin: 0;
+}
+
+.status:not(:empty) {
+    margin-top: .8rem;
+    color: var(--rose);
+}
+
+footer {
+    padding: 1.15rem 0;
+    border-top: 1px solid var(--line);
+    color: var(--rose);
+    font-size: .85rem;
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
+
+    nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .has-menu .menu {
+        display: block;
+        color: var(--rose);
+        background: transparent;
+    }
+
+    .has-menu nav {
+        display: none;
+    }
+
+    .has-menu nav.open {
+        display: flex;
+    }
+
+    .hero,
+    .feature,
+    .grid,
+    .booking {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero,
+    .page {
+        padding-block: 2rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* E&W logo in the header */
+.brand img {
+    display: block;
+    width: clamp(80px, 9vw, 104px);
+    height: auto;
+}

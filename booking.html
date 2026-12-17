@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking | E&amp;W</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="wrap site-header">
+<a class="brand" href="index.html" aria-label="E and W home"><img src="logo.png" alt="" width="288" height="235"></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="booking.html" aria-current="page">Booking</a>
+</nav>
+</header>
+<main>
+<section class="wrap page booking">
+<div>
+<p class="eyebrow">Tell us what's next</p>
+<h1>Request a booking</h1>
+<p>Start with your event type and the date you have in mind.</p>
+</div>
+<form class="card form" id="booking-form" aria-describedby="demo-note">
+<p id="demo-note">This is a demo. Details stay on this page and no booking is made. Fields marked * are required.</p>
+<label for="name">Full name *</label>
+<input id="name" name="name" autocomplete="name" required>
+<label for="email">Email *</label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+<div class="form-row">
+<div>
+<label for="event">Event type *</label>
+<select id="event" name="event" required>
+<option value="">Choose an event</option>
+<option>Wedding</option>
+<option>Private event</option>
+<option>Corporate event</option>
+</select>
+</div>
+<div>
+<label for="date">Event date *</label>
+<input id="date" name="date" type="date" required>
+</div>
+</div>
+<label for="details">Anything else? (optional)</label>
+<textarea id="details" name="details" rows="3"></textarea>
+<button class="button" type="submit" disabled>Preview request</button>
+<noscript>Enable JavaScript to preview the form.</noscript>
+<p class="status" id="booking-status" role="status"></p>
+</form>
+</section>
+</main>
+<footer>
+<p class="wrap">E&amp;W · Events &amp; Weddings Planning</p>
+</footer>
+</body>
+</html>
